@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScoootsMotocare: perawatan motor dan mobil</title>
+  <meta name="description"
+    content="Sabun, pengkilap, dan kain microfiber untuk merawat motor dan mobil. Pesan lewat WhatsApp.">
+  <link rel="icon" href="img/logo.png">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#beranda"><img src="img/logo.png" alt="ScoootsMotocare" height="46"></a>
+      <button type="button" class="btn btn-cart order-lg-2 ms-auto me-2 ms-lg-3 me-lg-0" data-bs-toggle="offcanvas"
+        data-bs-target="#keranjang">Keranjang <span id="jumlah">0</span></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+        aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse order-lg-1" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bonus">Bonus</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara pesan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tanya">Tanya jawab</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="beranda">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h1>Kendaraan kesayangan, kinclong terusss</h1>
+            <p class="lead">Sabun, pengkilap, dan microfiber untuk rawat sendiri di rumah.</p>
+            <a class="btn btn-brand" href="#produk">Lihat produk</a>
+            <a class="btn btn-line" href="#" data-wa="Halo ScoootsMotocare, saya mau tanya produk.">Chat WhatsApp</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="stage">
+              <span class="glint g1" aria-hidden="true"></span><span class="glint g2" aria-hidden="true"></span>
+              <img id="botol" src="img/foam.webp" alt="Botol Gokil Foam Shampoo">
+            </div>
+            <div class="picker" role="group" aria-label="Pilih produk yang ditampilkan" id="picker"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div><span>ScoootsMotocare</span><span>Premium product motocare</span><span>ScoootsMotocare</span><span>Premium
+          product motocare</span></div>
+      <div><span>ScoootsMotocare</span><span>Premium product motocare</span><span>ScoootsMotocare</span><span>Premium
+          product motocare</span></div>
+    </div>
+
+    <section class="block" id="produk">
+      <div class="container">
+        <h2>Pilih produk Gokil</h2>
+        <div class="filters" role="group" aria-label="Saring produk">
+          <button type="button" data-f="semua" aria-pressed="true">Semua</button>
+          <button type="button" data-f="sabun" aria-pressed="false">Sabun dan pembersih</button>
+          <button type="button" data-f="kilap" aria-pressed="false">Pengkilap dan pelindung</button>
+          <button type="button" data-f="kain" aria-pressed="false">Microfiber</button>
+        </div>
+        <div class="row g-4" id="daftar"></div>
+        <noscript>
+          <p>Produk kami: Gokil Foam Shampoo, Degreaser, Sparkle Spray, Lubricating, Glassphobic, Tire Glow, serta kain
+            microfiber 30x30 dan 40x40.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="block bonus" id="bonus">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5"><img class="img-fluid cloth" src="img/mf30.webp" alt="Kain microfiber kuning abu-abu"
+              loading="lazy"></div>
+          <div class="col-lg-7">
+            <h2>Beli sekalian dapat perlengkapannya</h2>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Produk</th>
+                    <th scope="col">Bonus</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-bonus"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block dark" id="cara-pesan">
+      <div class="container">
+        <h2>Cara pesan</h2>
+        <ol class="row g-4 steps">
+          <li class="col-md-4">
+            <h3>Pilih produk</h3>
+            <p>Masukkan produk yang kamu mau ke keranjang.</p>
+          </li>
+          <li class="col-md-4">
+            <h3>Kirim pesanan</h3>
+            <p>Daftar pesananmu otomatis tertulis di WhatsApp.</p>
+          </li>
+          <li class="col-md-4">
+            <h3>Konfirmasi</h3>
+            <p>Sepakati harga, pembayaran, dan pengiriman lewat chat.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="tanya">
+      <div class="container narrow">
+        <h2>Tanya jawab</h2>
+        <div class="accordion" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#q1">Bisa untuk motor dan mobil?</button></h3>
+            <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Produk kami ditujukan untuk perawatan motor dan mobil. Tanyakan dulu lewat
+                chat untuk bagian tertentu.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#q2">Berapa harganya?</button></h3>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Harga terbaru kami berikan lewat WhatsApp.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#q3">Bagaimana garansinya?</button></h3>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Sebagian produk bergaransi ganti baru, lihat tabel bonus. Tanyakan syaratnya
+                sebelum membeli.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark" id="kontak">
+    <div class="container">
+      <img src="img/logo.png" alt="ScoootsMotocare" class="foot-logo">
+      <p>Ada pertanyaan? Chat kami.</p>
+      <a class="btn btn-brand" href="#" data-wa="Halo ScoootsMotocare, saya mau pesan.">Chat WhatsApp</a>
+      <p class="small mt-4">© <span id="tahun">2026</span> ScoootsMotocare</p>
+    </div>
+  </footer>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="keranjang" aria-labelledby="judul-keranjang">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h4" id="judul-keranjang">Keranjang</h2><button type="button" class="btn-close"
+        data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled" id="isi"></ul>
+      <p id="kosong">Keranjang masih kosong.</p><a class="btn btn-brand w-100" id="pesan" href="#" hidden>Pesan lewat
+        WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="modal fade" id="detail" tabindex="-1" aria-labelledby="d-nama" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="d-nama"></h2><button type="button" class="btn-close" data-bs-dismiss="modal"
+            aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-sm-5 text-center"><img id="d-img" src="img/foam.webp" alt=""></div>
+            <div class="col-sm-7">
+              <ul id="d-fitur"></ul>
+              <p id="d-bonus"></p><button type="button" class="btn btn-brand" id="d-tambah"
+                data-bs-dismiss="modal">Tambah ke keranjang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" role="status" id="info"></div>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

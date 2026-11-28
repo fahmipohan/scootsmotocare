@@ -1,0 +1,12 @@
+Cara membuka: ekstrak ZIP, lalu klik dua kali index.html.
+
+Yang perlu diisi (js/main.js):
+1. NOMOR_WA   contoh "6281234567890"
+2. harga      pada tiap produk, contoh "Rp35.000"
+
+Struktur:
+index.html      susunan halaman
+css/style.css   warna (bagian :root), tata letak, animasi (@keyframes)
+js/main.js      data produk, keranjang, pesanan WhatsApp
+img/            foto botol (dipotong dari desain), logo, microfiber
+vendor/         Bootstrap 5.3.3 dan font
