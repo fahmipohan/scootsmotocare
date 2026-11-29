@@ -10,7 +10,10 @@ const PRODUK = [
   { id: "glass", nama: "Gokil Glassphobic", kat: "kilap", warna: "var(--p-glass)", harga: "Rp30.000", fitur: ["Menghilangkan noda bekas air", "Water repellent, efek daun talas", "Mencegah munculnya jamur"], bonus: ["Sarung tangan", "Microfiber 30x30", "Garansi ganti baru", "Stiker"] },
   { id: "tire", nama: "Gokil Tire Glow", kat: "kilap", warna: "var(--p-tire)", harga: "Rp33.000", fitur: ["Pengkilap ban kendaraan", "Proteksi pada ban", "Meningkatkan umur ban"], bonus: ["Sarung tangan", "Spons pad", "Garansi ganti baru", "Stiker"] },
   { id: "mf30", nama: "Microfiber 30x30", kat: "kain", warna: "var(--p-tire)", harga: "Rp25.000", fitur: ["Kain lap ukuran 30x30"], bonus: [] },
-  { id: "mf40", nama: "Microfiber edgeless 40x40", kat: "kain", warna: "var(--p-tire)", harga: "Rp40.000", fitur: ["Kain tanpa jahitan tepi, ukuran 40x40"], bonus: [] }
+  { id: "mf40", nama: "Microfiber edgeless 40x40", kat: "kain", warna: "var(--p-tire)", harga: "Rp40.000", fitur: ["Kain pengering tanpa jahitan tepi", "500 GSM, 40x40 cm", "2 sisi"], bonus: [] },
+  { id: "spons", nama: "Wash Spons", kat: "alat", warna: "var(--p-degreaser)", harga: "Rp18.000", fitur: ["Spons cuci kendaraan", "Isi 1 pcs"], bonus: [] },
+  { id: "sarungtangan", nama: "Sarung Tangan", kat: "alat", warna: "var(--p-tire)", harga: "Rp10.000", fitur: ["Sarung tangan pelindung serba guna", "Isi 1 pcs"], bonus: [] },
+  { id: "sponspad", nama: "Spons Pad Applicator", kat: "alat", warna: "var(--p-tire)", harga: "Rp10.000", fitur: ["Aplikator untuk wax, poles, detailing", "Isi 1 pcs"], bonus: [] }
 ];
 
 // Foto produk: .webp, kecuali yang didaftarkan di sini
@@ -27,7 +30,7 @@ Object.keys(keranjang).forEach(id => { if (!cari(id)) delete keranjang[id]; });
 $("#daftar").innerHTML = PRODUK.map(p => `
   <div class="col-12 col-sm-6 col-lg-3 item" data-kat="${p.kat}">
     <article class="produk" style="--warna:${p.warna}">
-      <button type="button" class="foto ${p.kat === "kain" ? "kain" : ""}" data-detail="${p.id}" aria-label="Detail ${p.nama}"><img src="${foto(p.id)}" alt="${p.nama}" loading="lazy"></button>
+      <button type="button" class="foto ${""}" data-detail="${p.id}" aria-label="Detail ${p.nama}"><img src="${foto(p.id)}" alt="${p.nama}" loading="lazy"></button>
       <h3>${p.nama}</h3>
       <p>${p.fitur[0]}</p>
       <p class="harga">${hargaTeks(p)}</p>
@@ -40,7 +43,7 @@ $("#tabel-bonus").innerHTML = PRODUK.filter(p => p.bonus.length)
 
 // Pemilih botol di hero
 const botol = $("#botol"), stage = $(".stage");
-const hero = PRODUK.filter(p => p.kat !== "kain");
+const hero = PRODUK.filter(p => p.kat === "sabun" || p.kat === "kilap");
 $("#picker").innerHTML = hero.map((p, i) => `<button type="button" data-hero="${p.id}" aria-pressed="${i === 0}" style="--warna:${p.warna}">${p.nama.replace("Gokil ", "")}</button>`).join("");
 function tampil(id) {
   const p = cari(id);
