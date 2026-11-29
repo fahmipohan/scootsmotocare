@@ -1,5 +1,5 @@
 // UBAH DI SINI: nomor WhatsApp toko, format 62812xxxxxxx (tanpa + atau 0 di depan)
-const NOMOR_WA = "6281260362632";
+const NOMOR_WA = "6285121387741";
 
 // UBAH DI SINI: data produk. Isi harga, contoh: harga: "Rp35.000"
 const PRODUK = [
