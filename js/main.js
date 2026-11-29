@@ -28,7 +28,7 @@ try { keranjang = JSON.parse(localStorage.getItem("keranjang")) || {}; } catch (
 Object.keys(keranjang).forEach(id => { if (!cari(id)) delete keranjang[id]; });
 
 $("#daftar").innerHTML = PRODUK.map(p => `
-  <div class="col-12 col-sm-6 col-lg-3 item" data-kat="${p.kat}">
+  <div class="col-6 col-lg-3 item" data-kat="${p.kat}">
     <article class="produk" style="--warna:${p.warna}">
       <button type="button" class="foto ${""}" data-detail="${p.id}" aria-label="Detail ${p.nama}"><img src="${foto(p.id)}" alt="${p.nama}" loading="lazy"></button>
       <h3>${p.nama}</h3>
@@ -53,10 +53,19 @@ function tampil(id) {
   document.querySelectorAll("[data-hero]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hero === id));
 }
 
+// "Rp28.000" -> 28000
+const angka = teks => Number(teks.replace(/\D/g, ""));
+// 28000 -> "Rp28.000"
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+// jumlahkan harga x banyaknya
+const hitungTotal = () => Object.keys(keranjang)
+  .reduce((jml, id) => jml + angka(cari(id).harga) * keranjang[id], 0);
+
 function gambarKeranjang() {
   const ids = Object.keys(keranjang);
   $("#jumlah").textContent = ids.reduce((n, id) => n + keranjang[id], 0);
   $("#isi").innerHTML = ids.map(id => `<li><span>${cari(id).nama}</span><span class="qty"><button type="button" data-kurang="${id}" aria-label="Kurangi ${cari(id).nama}">−</button><b>${keranjang[id]}</b><button type="button" data-plus="${id}" aria-label="Tambah ${cari(id).nama}">+</button></span></li>`).join("");
+  $("#total").textContent = ids.length ? "Total: " + rupiah(hitungTotal()) : "";
   $("#kosong").hidden = ids.length > 0;
   $("#pesan").hidden = ids.length === 0;
   try { localStorage.setItem("keranjang", JSON.stringify(keranjang)); } catch (e) { }
@@ -92,7 +101,7 @@ document.addEventListener("click", e => {
   if (t.dataset.wa) { e.preventDefault(); kirimWA(t.dataset.wa); }
   if (t.id === "pesan") {
     e.preventDefault();
-    kirimWA("Halo ScoootsMotocare, saya mau pesan:\n" + Object.keys(keranjang).map(id => `- ${cari(id).nama} x${keranjang[id]}`).join("\n"));
+    kirimWA("Halo ScoootsMotocare, saya mau pesan:\n" + Object.keys(keranjang).map(id => `- ${cari(id).nama} x${keranjang[id]}`).join("\n") + "\nTotal: " + rupiah(hitungTotal()));
   }
 });
 // Tutup menu ponsel setelah memilih tautan

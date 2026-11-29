@@ -484,3 +484,9 @@ footer {
     display: none
   }
 }
+
+@media (max-width: 575px) {
+  .produk { padding: .6rem }
+  .foto { height: 180px; padding: .5rem }
+  .produk .btn { font-size: .9rem; padding: .5rem }
+}
