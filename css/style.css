@@ -430,10 +430,6 @@ footer {
 }
 
 @media (max-width:575px) {
-  .btn-line {
-    margin: .5rem 0 0
-  }
-
   .site-nav img {
     height: 38px
   }
