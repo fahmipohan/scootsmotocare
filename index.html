@@ -6,9 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScoootsMotocare: perawatan motor dan mobil</title>
   <meta name="description"
-    content="Sabun, pengkilap, dan kain microfiber untuk merawat motor dan mobil. Pesan lewat WhatsApp.">
+    content="Sabun, pengkilap, microfiber, dan paket bundle hemat untuk merawat motor dan mobil. Pesan mudah lewat WhatsApp.">
+  <meta name="theme-color" content="#161510">
+  <link rel="canonical" href="https://fahmipohan.github.io/scootsmotocare/">
+  <!-- Pratinjau saat tautan dibagikan (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="ScoootsMotocare">
+  <meta property="og:title" content="ScoootsMotocare: perawatan motor dan mobil">
+  <meta property="og:description" content="Sabun, pengkilap, microfiber, dan paket bundle hemat. Pesan mudah lewat WhatsApp.">
+  <meta property="og:url" content="https://fahmipohan.github.io/scootsmotocare/">
+  <meta property="og:image" content="https://fahmipohan.github.io/scootsmotocare/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Produk perawatan kendaraan ScoootsMotocare">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "ScoootsMotocare",
+    "description": "Produk perawatan motor dan mobil: sabun, pengkilap, dan kain microfiber.",
+    "url": "https://fahmipohan.github.io/scootsmotocare/",
+    "logo": "https://fahmipohan.github.io/scootsmotocare/img/icon-512.png",
+    "image": "https://fahmipohan.github.io/scootsmotocare/img/og-image.png",
+    "inLanguage": "id"
+  }
+  </script>
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link href="vendor/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
@@ -23,6 +50,7 @@
         aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse order-lg-1" id="menu">
         <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#paket">Paket hemat</a></li>
           <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
           <li class="nav-item"><a class="nav-link" href="#bonus">Bonus</a></li>
           <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara pesan</a></li>
@@ -61,6 +89,14 @@
           product motocare</span></div>
     </div>
 
+    <section class="block paket" id="paket">
+      <div class="container">
+        <h2>Paket hemat</h2>
+        <p class="ket">Beli sekaligus lebih murah daripada beli satuan.</p>
+        <div class="row g-4" id="paket-daftar"></div>
+      </div>
+    </section>
+
     <section class="block" id="produk">
       <div class="container">
         <h2>Pilih produk Gokil</h2>
@@ -71,7 +107,25 @@
           <button type="button" data-f="kain" aria-pressed="false">Microfiber</button>
           <button type="button" data-f="alat" aria-pressed="false">Perlengkapan</button>
         </div>
+        <div class="alat-cari">
+          <div class="kolom-cari">
+            <label for="cari" class="visually-hidden">Cari produk</label>
+            <input type="search" id="cari" class="form-control" placeholder="Cari produk, misalnya foam atau microfiber"
+              autocomplete="off">
+          </div>
+          <div>
+            <label for="urut" class="visually-hidden">Urutkan produk</label>
+            <select id="urut" class="form-select">
+              <option value="default">Urutan etalase</option>
+              <option value="termurah">Harga termurah</option>
+              <option value="termahal">Harga termahal</option>
+              <option value="nama">Nama A-Z</option>
+            </select>
+          </div>
+        </div>
+        <p id="hasil" class="hasil" aria-live="polite"></p>
         <div class="row g-4" id="daftar"></div>
+        <p id="kosongcari" class="kosong-cari" hidden>Produk tidak ditemukan. Coba kata lain, atau pilih "Semua".</p>
         <noscript>
           <p>Produk kami: Gokil Foam Shampoo, Degreaser, Sparkle Spray, Lubricating, Glassphobic, Tire Glow, serta kain
             microfiber 30x30 dan 40x40.</p>
@@ -112,7 +166,7 @@
           </li>
           <li class="col-md-4">
             <h3>Kirim pesanan</h3>
-            <p>Daftar pesananmu otomatis tertulis di WhatsApp.</p>
+            <p>Isi nama dan alamat, lalu pesananmu otomatis tertulis di WhatsApp.</p>
           </li>
           <li class="col-md-4">
             <h3>Konfirmasi</h3>
@@ -159,6 +213,7 @@
       <img src="img/logo.png" alt="ScoootsMotocare" class="foot-logo">
       <p>Ada pertanyaan? Chat kami.</p>
       <a class="btn btn-brand" href="#" data-wa="Halo ScoootsMotocare, saya mau pesan.">Chat WhatsApp</a>
+      <p class="mt-3"><button type="button" class="btn btn-line ms-0" id="pasang" hidden>Pasang di layar utama</button></p>
       <p class="small mt-4">© <span id="tahun">2026</span> ScoootsMotocare</p>
     </div>
   </footer>
@@ -171,8 +226,39 @@
     <div class="offcanvas-body">
       <ul class="list-unstyled" id="isi"></ul>
       <p id="total" class="fw-bold fs-5"></p>
-      <p id="kosong">Keranjang masih kosong.</p><a class="btn btn-brand w-100" id="pesan" href="#" hidden>Pesan lewat
-        WhatsApp</a>
+      <p id="kosong">Keranjang masih kosong.</p>
+      <form id="form-pesan" novalidate hidden>
+        <h3 class="h6">Data pemesan</h3>
+        <div class="mb-3">
+          <label for="f-nama" class="form-label">Nama</label>
+          <input type="text" id="f-nama" name="nama" class="form-control" autocomplete="name" required>
+          <div class="invalid-feedback">Isi nama kamu.</div>
+        </div>
+        <fieldset class="mb-3">
+          <legend class="form-label fs-6">Pengambilan</legend>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="metode" id="f-kirim" value="kirim" checked>
+            <label class="form-check-label" for="f-kirim">Dikirim ke alamat</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="metode" id="f-ambil" value="ambil">
+            <label class="form-check-label" for="f-ambil">Ambil di tempat</label>
+          </div>
+        </fieldset>
+        <div class="mb-3" id="grup-alamat">
+          <label for="f-alamat" class="form-label">Alamat lengkap</label>
+          <textarea id="f-alamat" name="alamat" class="form-control" rows="3" autocomplete="street-address"
+            required></textarea>
+          <div class="invalid-feedback">Isi alamat pengiriman.</div>
+        </div>
+        <div class="mb-3">
+          <label for="f-catatan" class="form-label">Catatan (boleh kosong)</label>
+          <input type="text" id="f-catatan" name="catatan" class="form-control" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-brand w-100" id="pesan">Pesan lewat WhatsApp</button>
+        <p class="small text-muted mt-2">Nama dan alamat disimpan di perangkat ini untuk pesanan berikutnya.
+          <button type="button" class="link-hapus" id="hapus-data">Hapus data tersimpan</button></p>
+      </form>
     </div>
   </div>
 

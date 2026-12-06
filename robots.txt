@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fahmipohan.github.io/scootsmotocare/sitemap.xml

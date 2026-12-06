@@ -490,3 +490,103 @@ footer {
   .foto { height: 180px; padding: .5rem }
   .produk .btn { font-size: .9rem; padding: .5rem }
 }
+/* ---- Paket hemat, cari dan urut, form pemesan ---- */
+.paket {
+  background: oklch(95% .025 90);
+  border-bottom: 1px solid var(--line)
+}
+
+.paket .ket {
+  color: var(--muted);
+  margin: -.75rem 0 1.5rem
+}
+
+.paket-kartu .poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background: var(--ink)
+}
+
+.isi-paket {
+  padding-left: 1.1rem;
+  margin-bottom: .75rem;
+  color: var(--muted);
+  font-size: .95rem
+}
+
+.paket-kartu .harga s {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: .4rem
+}
+
+.paket-kartu .harga strong {
+  font-size: 1.25rem
+}
+
+.hemat {
+  display: block;
+  width: fit-content;
+  margin-top: .35rem;
+  padding: .1rem .5rem;
+  border-radius: 4px;
+  background: var(--brand);
+  color: var(--ink);
+  font-size: .85rem
+}
+
+.alat-cari {
+  display: flex;
+  gap: .75rem;
+  margin-bottom: .75rem
+}
+
+.kolom-cari {
+  flex: 1
+}
+
+.alat-cari .form-control,
+.alat-cari .form-select {
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  min-height: 44px;
+  background-color: var(--card)
+}
+
+.hasil {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: .95rem
+}
+
+.kosong-cari {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted)
+}
+
+#form-pesan .form-control {
+  border: 2px solid var(--line);
+  border-radius: 6px
+}
+
+#form-pesan legend {
+  font-weight: 600
+}
+
+.link-hapus {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline
+}
+
+@media (max-width: 575px) {
+  .alat-cari {
+    flex-direction: column
+  }
+}

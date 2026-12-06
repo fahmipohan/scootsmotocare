@@ -16,27 +16,98 @@ const PRODUK = [
   { id: "sponspad", nama: "Spons Pad Applicator", kat: "alat", warna: "var(--p-tire)", harga: "Rp10.000", fitur: ["Aplikator untuk wax, poles, detailing", "Isi 1 pcs"], bonus: [] }
 ];
 
+// UBAH DI SINI: paket hemat. "isi" berisi id produk dari daftar PRODUK di atas.
+// Harga paket = jumlah harga satuan dikurangi diskon, dibulatkan ke ribuan terdekat.
+// Ubah DISKON_BUNDLE untuk semua paket, atau tulis diskon: 15 pada satu paket saja.
+const DISKON_BUNDLE = 10; // persen
+const BUNDLE = [
+  { id: "b1", nama: "Gokil Bundle Pack V1", isi: ["foam", "lubricating", "spons", "mf40", "sponspad"] },
+  { id: "b2", nama: "Gokil Bundle Pack V2", isi: ["foam", "sparkle", "spons", "mf40", "sarungtangan"] },
+  { id: "b3", nama: "Gokil Bundle Pack V3", isi: ["foam", "sparkle", "lubricating", "mf40", "spons", "sponspad", "sarungtangan"] },
+  { id: "b4", nama: "Gokil Bundle Pack V4", isi: ["foam", "lubricating", "tire", "mf40", "spons", "sponspad", "sarungtangan"] }
+];
+
 // Foto produk: .webp, kecuali yang didaftarkan di sini
 const FOTO_KHUSUS = { degreaser: "img/degreaser.png" };
 const foto = id => FOTO_KHUSUS[id] || `img/${id}.webp`;
 const $ = s => document.querySelector(s);
-const cari = id => PRODUK.find(p => p.id === id);
+const cari = id => PRODUK.find(p => p.id === id) || BUNDLE.find(b => b.id === id);
 const hargaTeks = p => p.harga || "Harga via WhatsApp";
 const linkWA = teks => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
+
+// "Rp28.000" -> 28000
+const angka = teks => Number(String(teks).replace(/\D/g, ""));
+// 28000 -> "Rp28.000"
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+// Hitung harga tiap paket dari harga satuan
+BUNDLE.forEach(b => {
+  const barang = b.isi.map(id => PRODUK.find(p => p.id === id));
+  b.normal = barang.reduce((jml, p) => jml + angka(p.harga), 0);
+  const lengkap = barang.every(p => p.harga);
+  const diskon = b.diskon ?? DISKON_BUNDLE;
+  b.harga = lengkap ? rupiah(Math.round(b.normal * (100 - diskon) / 100 / 1000) * 1000) : "";
+  b.hemat = lengkap ? b.normal - angka(b.harga) : 0;
+});
+
 let keranjang = {};
 try { keranjang = JSON.parse(localStorage.getItem("keranjang")) || {}; } catch (e) { }
 Object.keys(keranjang).forEach(id => { if (!cari(id)) delete keranjang[id]; });
 
-$("#daftar").innerHTML = PRODUK.map(p => `
+// Animasi muncul saat digulir (konten tetap terlihat tanpa JavaScript)
+const io = ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("naik"); io.unobserve(x.target); } }), { threshold: .1 })
+  : null;
+const amati = el => { if (io) io.observe(el); };
+
+// ---- Paket hemat ----
+$("#paket-daftar").innerHTML = BUNDLE.map(b => {
+  const barang = b.isi.map(id => PRODUK.find(p => p.id === id));
+  return `
+  <div class="col-12 col-sm-6 col-lg-3">
+    <article class="produk paket-kartu">
+      <img class="poster" src="img/paket-${b.id}.webp" alt="${b.nama}: ${barang.map(p => p.nama).join(", ")}" width="800" height="800" loading="lazy">
+      <h3>${b.nama}</h3>
+      <ul class="isi-paket">${barang.map(p => `<li>${p.nama}</li>`).join("")}</ul>
+      <p class="harga">${b.harga
+      ? `<s>${rupiah(b.normal)}</s> <strong>${b.harga}</strong><span class="hemat">Hemat ${rupiah(b.hemat)}</span>`
+      : "Harga via WhatsApp"}</p>
+      <button type="button" class="btn btn-brand w-100" data-tambah="${b.id}">Tambah paket</button>
+    </article>
+  </div>`;
+}).join("");
+
+// ---- Etalase: filter, cari, urut ----
+let katAktif = "semua", kata = "", urut = "default";
+const NAMA_KAT = { sabun: "sabun pembersih", kilap: "pengkilap pelindung", kain: "microfiber kain", alat: "perlengkapan alat" };
+const harga = p => angka(p.harga);
+// Produk tanpa harga selalu di urutan paling bawah
+const bandingkan = {
+  termurah: (a, b) => { const x = harga(a) || Infinity, y = harga(b) || Infinity; return x === y ? 0 : x - y; },
+  termahal: (a, b) => { const x = harga(a) || -Infinity, y = harga(b) || -Infinity; return x === y ? 0 : y - x; },
+  nama: (a, b) => a.nama.replace("Gokil ", "").localeCompare(b.nama.replace("Gokil ", ""), "id")
+};
+
+function gambarDaftar() {
+  const q = kata.trim().toLowerCase();
+  const hasil = PRODUK
+    .filter(p => katAktif === "semua" || p.kat === katAktif)
+    .filter(p => !q || [p.nama, ...p.fitur, NAMA_KAT[p.kat]].join(" ").toLowerCase().includes(q));
+  if (bandingkan[urut]) hasil.sort(bandingkan[urut]);
+  $("#daftar").innerHTML = hasil.map(p => `
   <div class="col-6 col-lg-3 item" data-kat="${p.kat}">
     <article class="produk" style="--warna:${p.warna}">
-      <button type="button" class="foto ${""}" data-detail="${p.id}" aria-label="Detail ${p.nama}"><img src="${foto(p.id)}" alt="${p.nama}" loading="lazy"></button>
+      <button type="button" class="foto" data-detail="${p.id}" aria-label="Detail ${p.nama}"><img src="${foto(p.id)}" alt="${p.nama}" loading="lazy"></button>
       <h3>${p.nama}</h3>
       <p>${p.fitur[0]}</p>
       <p class="harga">${hargaTeks(p)}</p>
       <button type="button" class="btn btn-brand w-100" data-tambah="${p.id}">Tambah ke keranjang</button>
     </article>
   </div>`).join("");
+  $("#kosongcari").hidden = hasil.length > 0;
+  $("#hasil").textContent = (q || katAktif !== "semua") ? `${hasil.length} produk ditemukan` : "";
+  document.querySelectorAll("#daftar .produk").forEach(amati);
+}
 
 $("#tabel-bonus").innerHTML = PRODUK.filter(p => p.bonus.length)
   .map(p => `<tr><th scope="row">${p.nama.replace("Gokil ", "")}</th><td>${p.bonus.join(", ")}</td></tr>`).join("");
@@ -53,10 +124,7 @@ function tampil(id) {
   document.querySelectorAll("[data-hero]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hero === id));
 }
 
-// "Rp28.000" -> 28000
-const angka = teks => Number(teks.replace(/\D/g, ""));
-// 28000 -> "Rp28.000"
-const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+// ---- Keranjang ----
 // jumlahkan harga x banyaknya
 const hitungTotal = () => Object.keys(keranjang)
   .reduce((jml, id) => jml + angka(cari(id).harga) * keranjang[id], 0);
@@ -67,7 +135,7 @@ function gambarKeranjang() {
   $("#isi").innerHTML = ids.map(id => `<li><span>${cari(id).nama}</span><span class="qty"><button type="button" data-kurang="${id}" aria-label="Kurangi ${cari(id).nama}">−</button><b>${keranjang[id]}</b><button type="button" data-plus="${id}" aria-label="Tambah ${cari(id).nama}">+</button></span></li>`).join("");
   $("#total").textContent = ids.length ? "Total: " + rupiah(hitungTotal()) : "";
   $("#kosong").hidden = ids.length > 0;
-  $("#pesan").hidden = ids.length === 0;
+  $("#form-pesan").hidden = ids.length === 0;
   try { localStorage.setItem("keranjang", JSON.stringify(keranjang)); } catch (e) { }
 }
 let timer;
@@ -79,6 +147,59 @@ function kirimWA(teks) {
   if (!NOMOR_WA) return info("Nomor WhatsApp belum diisi di js/main.js");
   window.open(linkWA(teks), "_blank", "noopener");
 }
+
+// ---- Form data pemesan ----
+const form = $("#form-pesan");
+const metode = () => form.elements.metode.value;
+function aturAlamat() {
+  const kirim = metode() === "kirim";
+  $("#grup-alamat").hidden = !kirim;
+  form.elements.alamat.required = kirim;
+}
+try {
+  const d = JSON.parse(localStorage.getItem("pembeli")) || {};
+  if (d.nama) form.elements.nama.value = d.nama;
+  if (d.alamat) form.elements.alamat.value = d.alamat;
+  if (d.metode === "ambil") $("#f-ambil").checked = true;
+} catch (e) { }
+aturAlamat();
+form.addEventListener("input", () => {
+  aturAlamat();
+  try {
+    localStorage.setItem("pembeli", JSON.stringify({ nama: form.elements.nama.value, alamat: form.elements.alamat.value, metode: metode() }));
+  } catch (e) { }
+});
+function susunPesan() {
+  const baris = Object.keys(keranjang).map(id => {
+    const p = cari(id);
+    const isi = p.isi ? " (" + p.isi.map(i => cari(i).nama.replace("Gokil ", "")).join(", ") + ")" : "";
+    return `- ${p.nama} x${keranjang[id]}${isi}`;
+  });
+  const kirim = metode() === "kirim";
+  const catatan = form.elements.catatan.value.trim();
+  return "Halo ScoootsMotocare, saya mau pesan:\n" + baris.join("\n")
+    + "\nTotal: " + rupiah(hitungTotal()) + (kirim ? " (belum termasuk ongkir)" : "")
+    + "\n\nNama: " + form.elements.nama.value.trim()
+    + "\nPengambilan: " + (kirim ? "Dikirim ke alamat" : "Ambil di tempat")
+    + (kirim ? "\nAlamat: " + form.elements.alamat.value.trim() : "")
+    + (catatan ? "\nCatatan: " + catatan : "");
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    form.querySelector(":invalid")?.focus();
+    return;
+  }
+  kirimWA(susunPesan());
+});
+$("#hapus-data").addEventListener("click", () => {
+  try { localStorage.removeItem("pembeli"); } catch (e) { }
+  form.reset(); form.classList.remove("was-validated"); aturAlamat();
+  info("Data tersimpan dihapus");
+});
+
+// ---- Klik umum ----
 let dipilih;
 document.addEventListener("click", e => {
   const t = e.target.closest("button, a"); if (!t) return;
@@ -88,7 +209,7 @@ document.addEventListener("click", e => {
   if (d.kurang) { if (--keranjang[d.kurang] <= 0) delete keranjang[d.kurang]; gambarKeranjang(); }
   if (d.f) {
     document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === t));
-    document.querySelectorAll(".item").forEach(el => { el.hidden = d.f !== "semua" && el.dataset.kat !== d.f; });
+    katAktif = d.f; gambarDaftar();
   }
   if (d.detail) {
     const p = cari(d.detail); dipilih = p.id;
@@ -99,19 +220,28 @@ document.addEventListener("click", e => {
   }
   if (t.id === "d-tambah") { keranjang[dipilih] = (keranjang[dipilih] || 0) + 1; gambarKeranjang(); info(cari(dipilih).nama + " masuk keranjang"); }
   if (t.dataset.wa) { e.preventDefault(); kirimWA(t.dataset.wa); }
-  if (t.id === "pesan") {
-    e.preventDefault();
-    kirimWA("Halo ScoootsMotocare, saya mau pesan:\n" + Object.keys(keranjang).map(id => `- ${cari(id).nama} x${keranjang[id]}`).join("\n") + "\nTotal: " + rupiah(hitungTotal()));
-  }
 });
+$("#cari").addEventListener("input", e => { kata = e.target.value; gambarDaftar(); });
+$("#urut").addEventListener("change", e => { urut = e.target.value; gambarDaftar(); });
 // Tutup menu ponsel setelah memilih tautan
 document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => bootstrap.Collapse.getInstance($("#menu"))?.hide()));
 $("#tahun").textContent = new Date().getFullYear();
+gambarDaftar();
 gambarKeranjang();
 tampil("foam");
+document.querySelectorAll(".paket-kartu, .steps li, .cloth").forEach(amati);
 
-// Animasi muncul saat digulir (konten tetap terlihat tanpa JavaScript)
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("naik"); io.unobserve(x.target); } }), { threshold: .1 });
-  document.querySelectorAll(".produk, .steps li, .cloth").forEach(el => io.observe(el));
+// ---- Aplikasi (PWA): service worker dan tombol pasang ----
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
 }
+let tawaranPasang;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); tawaranPasang = e; $("#pasang").hidden = false;
+});
+$("#pasang").addEventListener("click", async () => {
+  if (!tawaranPasang) return;
+  tawaranPasang.prompt(); await tawaranPasang.userChoice;
+  tawaranPasang = null; $("#pasang").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("#pasang").hidden = true; });
