@@ -236,12 +236,20 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
 }
 let tawaranPasang;
+const kotakPasang = $("#kotak-pasang");
+const sudahDitutup = () => { try { return sessionStorage.getItem("tutupPasang") === "1"; } catch (e) { return false; } };
 window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault(); tawaranPasang = e; $("#pasang").hidden = false;
+  e.preventDefault(); tawaranPasang = e;
+  if (!sudahDitutup()) kotakPasang.hidden = false;
 });
 $("#pasang").addEventListener("click", async () => {
   if (!tawaranPasang) return;
   tawaranPasang.prompt(); await tawaranPasang.userChoice;
-  tawaranPasang = null; $("#pasang").hidden = true;
+  tawaranPasang = null; kotakPasang.hidden = true;
 });
-window.addEventListener("appinstalled", () => { $("#pasang").hidden = true; });
+// Tombol tutup: tawaran hilang sampai tab ditutup
+$("#tutup-pasang").addEventListener("click", () => {
+  kotakPasang.hidden = true;
+  try { sessionStorage.setItem("tutupPasang", "1"); } catch (e) { }
+});
+window.addEventListener("appinstalled", () => { kotakPasang.hidden = true; });
